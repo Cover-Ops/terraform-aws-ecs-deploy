@@ -83,7 +83,7 @@ Fargate on arm64 costs about 20% less than x86 for the same vCPU and memory. To 
 
 ## Tests
 
-`terraform test` runs plan-only checks with a mocked AWS provider: no account, no credentials, nothing created. They assert the two roles trust only their own GitHub subject and that the deploy role cannot reach another ECS service.
+`terraform test` runs plan-only checks: no account, no credentials, nothing created. The AWS provider is real but gets dummy credentials and an overridden account id, so the IAM statements the tests assert on are the ones the provider would really write. The tests need Terraform 1.11 or later; the module itself needs only 1.6. They assert that each role trusts only its own GitHub subject and that the deploy role cannot reach another ECS service.
 
 ## What it never does
 
