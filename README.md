@@ -59,7 +59,7 @@ Then copy [`examples/basic/.github/workflows/deploy.yml`](examples/basic/.github
 | `ecs_cluster_name` | Existing ECS cluster | required |
 | `ecs_service_name` | Existing ECS service | required |
 | `pass_role_arns` | Task role and task execution role the deploy role may pass | required |
-| `image_retention_count` | Tagged images to keep | `30` |
+| `image_retention_count` | Images to keep; older ones are deleted. At least 1 | `30` |
 | `create_oidc_provider` | Create the GitHub OIDC provider; false if the account has one | `true` |
 | `extra_tags` | More tags | `{}` |
 
@@ -73,7 +73,17 @@ Fargate on arm64 costs about 20% less than x86 for the same vCPU and memory. To 
 
 ## Outputs
 
-`repository_url`, `push_role_arn`, `deploy_role_arn`, `oidc_provider_arn`, `tags`.
+| Name | Description |
+|---|---|
+| `repository_url` | ECR repository URL. Pass it to the workflow as `ecr-repository-url`. |
+| `push_role_arn` | Role that builds and pushes images from your branch. Pass it to the workflow as `push-role-arn`. |
+| `deploy_role_arn` | Role that deploys and rolls back, for jobs in the approved GitHub environment. Pass it to the workflow as `deploy-role-arn`. |
+| `oidc_provider_arn` | ARN of the GitHub OIDC provider the roles trust. |
+| `tags` | The mandatory tags on everything this kit creates. |
+
+## Tests
+
+`terraform test` runs plan-only checks with a mocked AWS provider: no account, no credentials, nothing created. They assert the two roles trust only their own GitHub subject and that the deploy role cannot reach another ECS service.
 
 ## What it never does
 
