@@ -64,7 +64,7 @@ resource "aws_ecr_lifecycle_policy" "this" {
       },
       {
         rulePriority = 2
-        description  = "Keep the newest tagged images to roll back to"
+        description  = "Keep the newest images to roll back to"
         selection    = { tagStatus = "any", countType = "imageCountMoreThan", countNumber = var.image_retention_count }
         action       = { type = "expire" }
       },

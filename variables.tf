@@ -68,9 +68,14 @@ variable "pass_role_arns" {
 }
 
 variable "image_retention_count" {
-  description = "How many tagged images to keep in the repository; older ones are deleted. Each one is a version you can roll back to."
+  description = "How many images to keep in the repository; older ones are deleted. Each one is a version you can roll back to."
   type        = number
   default     = 30
+  validation {
+    # 0 would delete every image, including the one the service is running.
+    condition     = var.image_retention_count >= 1
+    error_message = "Keep at least 1 image. 10 or more leaves you something to roll back to."
+  }
 }
 
 variable "create_oidc_provider" {
