@@ -94,3 +94,6 @@ Fargate on arm64 costs about 20% less than x86 for the same vCPU and memory. To 
 ## Mandatory tags
 
 Everything the kit creates carries `Project`, `Environment`, `Owner`, `CostCentre`, `ManagedBy` and `Kit`.
+
+## Trademarks
+Not affiliated with, endorsed by or sponsored by the owners of AWS, Terraform, OpenTofu and GitHub. These names are used only to describe what the kit works with; any trademarks belong to their owners.
